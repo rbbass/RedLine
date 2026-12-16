@@ -1,0 +1,18 @@
+# Apache (tools.ece.pdx.edu): send every request that isn't a real file to index.php.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+AddType text/javascript .mjs
+AddType application/wasm .wasm
+
+<IfModule mod_php.c>
+  php_value upload_max_filesize 50M
+  php_value post_max_size 210M
+  php_value max_file_uploads 10
+</IfModule>

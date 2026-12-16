@@ -1,0 +1,6 @@
+# Keep vendored third-party files byte-for-byte as published
+public/vendor/** -text
+*.wasm binary
+*.bcmap binary
+*.pfb binary
+*.ttf binary
