@@ -1,0 +1,4 @@
+# Local data: database, uploads, outgoing mail log
+/storage/
+# Server-specific settings
+/config.local.php
