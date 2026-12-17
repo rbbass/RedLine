@@ -4,8 +4,24 @@
     {
       "name": "redline",
       "runtimeExecutable": "pwsh",
-      "runtimeArgs": ["-NoProfile", "-File", "scripts/dev.ps1"],
+      "runtimeArgs": [
+        "-NoProfile",
+        "-File",
+        "scripts/dev.ps1"
+      ],
       "port": 8000
+    },
+    {
+      "name": "mockup",
+      "runtimeExecutable": "C:\\Users\\bobbass\\AppData\\Local\\Microsoft\\WinGet\\Packages\\PHP.PHP.8.3_Microsoft.Winget.Source_8wekyb3d8bbwe\\php.exe",
+      "runtimeArgs": [
+        "-n",
+        "-S",
+        "127.0.0.1:8001",
+        "-t",
+        "mockups/tools-site"
+      ],
+      "port": 8001
     }
   ]
 }
