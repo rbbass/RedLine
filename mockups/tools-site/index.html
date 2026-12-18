@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teaching Tools · Portland State University (RedLine mockup)</title>
+  <meta name="description" content="Teaching tools from Portland State University: prECEnt!, AGORA, FROGME, SPARK, and RedLine." />
+  <style>
+    :root {
+      --ink: #1c2230;
+      --muted: #5d6573;
+      --line: #e4e6ea;
+      --bg: #f6f7f5;
+      --card: #ffffff;
+      --psu: #5e7010;   /* PSU green, darkened to 5.1:1 on the page background */
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 8px; }
+    header img { height: 60px; width: auto; display: block; }
+    header .dept { font-size: 13px; color: var(--muted); text-align: right; }
+
+    .hero { padding-block: 56px 18px; }
+    .hero .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--psu); margin: 0 0 10px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 14px; }
+    .hero p { font-size: 18px; color: var(--muted); margin: 0; }
+
+    .counters {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 18px 8px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 20px 24px; margin: 0 0 28px;
+    }
+    .counters div { display: flex; flex-direction: column; gap: 2px; text-align: center; }
+    .counters b { font-size: 32px; line-height: 1.1; letter-spacing: -.02em; color: var(--psu); font-variant-numeric: tabular-nums; }
+    .counters span { font-size: 14px; color: var(--muted); }
+    .counters-note { font-size: 13px; color: var(--muted); margin: -20px 0 28px; }
+
+    .psu-only { margin-top: 14px; font-size: 15px; color: var(--ink); }
+    .psu-only strong { font-weight: 600; }
+    .nowrap { white-space: nowrap; }
+
+    .account {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px;
+      background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--psu);
+      border-radius: 14px; padding: 20px 24px; margin-bottom: 28px;
+    }
+    .account h2 { font-size: 20px; margin: 0 0 6px; letter-spacing: -.01em; }
+    .account p { margin: 0; color: #3a4150; max-width: 52em; }
+    .account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-account {
+      display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 8px;
+      background: var(--psu); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none;
+      border: 1px solid var(--psu);
+    }
+    .btn-account:hover { filter: brightness(1.08); }
+    .btn-account.ghost { background: #fff; color: var(--psu); }
+    .btn-account.ghost:hover { background: #f2f5e6; filter: none; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; padding-bottom: 64px; }
+
+    .tool {
+      --accent: #333;
+      --tint: #f2f2f2;
+      position: relative;
+      display: flex; flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 24px 24px 20px;
+      transition: box-shadow .15s ease, transform .15s ease;
+    }
+    .tool:hover { box-shadow: 0 10px 28px rgba(20, 30, 50, .10); transform: translateY(-2px); }
+    .tool:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+
+    .tool-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .logo { flex: none; width: 76px; height: 76px; display: grid; place-items: center; }
+    .logo img { display: block; }
+    .logo.badge img { width: 76px; height: 76px; }
+    .logo.tile span { width: 69px; height: 69px; border-radius: 15px; background: var(--tint); display: grid; place-items: center; }
+    .logo.tile img { width: 50px; height: 50px; }
+    .spark .logo.tile img { width: 60px; height: 60px; }
+
+    .tool h2 { font-size: 26px; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+    .tool .kind { margin: 3px 0 0; font-size: 14px; font-weight: 600; color: var(--accent); }
+    .tool .expand { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .tool .desc { margin: 0 0 18px; color: #3a4150; flex: 1; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+    .open {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none;
+    }
+    .open::after { content: ""; position: absolute; inset: 0; border-radius: 14px; } /* whole card is clickable */
+    .open:focus-visible { outline: none; }
+    .open span { transition: transform .15s ease; }
+    .tool:hover .open span { transform: translateX(3px); }
+    .features-link {
+      position: relative; z-index: 1;   /* above the card-wide click area */
+      font-size: 15px; font-weight: 600; color: var(--accent);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .features-link:hover { text-decoration-thickness: 2px; }
+    .features-link:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 3px; border-radius: 3px; }
+
+    .precent { --accent: #1f5fae; --tint: #eaf1fa; }
+    .agora   { --accent: #5b2a86; --tint: #f3edf8; }
+    .frogme  { --accent: #2e7d46; --tint: #eaf5ed; }
+    .spark   { --accent: #24459c; --tint: #ebeff8; }
+    .redline { --accent: #c0391b; --tint: #fbecea; }
+    .redline .logo.tile img { width: 56px; height: 56px; }
+    .tag { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 5px; }
+
+    /* Mockup only: not part of the live site */
+    .mockup-bar { background: #213921; color: #fff; font-size: 14px; }
+    .mockup-bar .wrap { padding-block: 8px; }
+    .mockup-bar a { color: #cfd82d; font-weight: 600; }
+
+    footer { border-top: 1px solid var(--line); background: #fff; }
+    footer .wrap { padding-block: 22px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+    footer a { color: var(--muted); }
+
+    @media (max-width: 560px) {
+      header .dept { display: none; }
+      .hero { padding-block: 36px 14px; }
+      .tool { padding: 20px 18px 18px; }
+      .tool-head { gap: 12px; }
+      .tool h2 { font-size: 23px; }
+      .counters { padding: 16px 18px; }
+      .counters b { font-size: 27px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tool, .open span { transition: none; }
+      .tool:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-bar" role="note"><div class="wrap"><b>Mockup.</b> The tools front page with RedLine added. Only the RedLine links are new; the other links go to the live site. <a href="features/redline.html">See the RedLine features draft</a>.</div></div>
+  <header>
+    <div class="wrap">
+      <a href="https://www.pdx.edu" aria-label="Portland State University"><img src="images/psu_logo.png" alt="Portland State University" width="225" height="72" /></a>
+      <div class="dept">Maseeh College of Engineering &amp; Computer Science</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Teaching Tools</p>
+      <h1>Teaching tools for your courses</h1>
+      <p>Web apps built at Portland State University for attendance, class discussion, teamwork, in-class questions, and design drawing review.</p>
+      <p class="psu-only"><strong>For Portland State University use only.</strong> Accounts need a PSU
+        (<span class="nowrap">@pdx.edu</span> or <span class="nowrap">@psuf.org</span>) email address.</p>
+    </section>
+
+        <section class="counters" aria-label="How much the tools are used">
+              <div><b>1,120</b><span>students reached</span></div>
+                    <div><b>26</b><span>instructors</span></div>
+                    <div><b>41</b><span>courses</span></div>
+                    <div><b>$16,800</b><span>saved for students</span></div>
+                    <div><b>$13,900</b><span>saved for the department</span></div>
+          </section>
+          <p class="counters-note">Savings are what licensing comparable products would have cost at their published
+        prices, for the students and courses these tools have served.</p>
+        
+    <section class="account" aria-labelledby="account-h">
+      <div>
+        <h2 id="account-h">One sign-in for all of them</h2>
+        <p>Your <b>Tools Account</b> works in every tool below: sign in once with your PSU email address.
+          Already using one of the tools? Sign in with that tool's password and the account is yours.</p>
+      </div>
+      <div class="account-actions">
+        <a class="btn-account" href="https://tools.ece.pdx.edu/account/">Sign in</a>
+        <a class="btn-account ghost" href="https://tools.ece.pdx.edu/account/signup.php">Create an account</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Tools">
+      <article class="tool precent">
+        <div class="tool-head">
+          <div class="logo tile"><span><img src="images/precent.png" alt="" /></span></div>
+          <div>
+            <h2>prECEnt!</h2>
+            <p class="kind">Attendance tracker</p>
+          </div>
+        </div>
+        <p class="desc">Students check in from their phones with a rotating PIN or QR code shown in class. Instructors see attendance by course and student, and can run quick in-class surveys.</p>
+        <div class="actions">
+          <a class="open" href="https://tools.ece.pdx.edu/precent/">Open prECEnt! <span aria-hidden="true">→</span></a>
+          <a class="features-link" href="https://tools.ece.pdx.edu/features/precent.html">prECEnt! features</a>
+        </div>
+      </article>
+
+      <article class="tool agora">
+        <div class="tool-head">
+          <div class="logo badge"><img src="images/agora.svg" alt="" /></div>
+          <div>
+            <h2>AGORA</h2>
+            <p class="kind">Class Q&amp;A forum</p>
+            <p class="expand">Ask · Answer · Learn</p>
+          </div>
+        </div>
+        <p class="desc">Students ask questions and write shared answers together. Instructors answer, endorse good answers, and moderate. Email digests keep everyone up to date.</p>
+        <div class="actions">
+          <a class="open" href="https://tools.ece.pdx.edu/agora/">Open AGORA <span aria-hidden="true">→</span></a>
+          <a class="features-link" href="https://tools.ece.pdx.edu/features/agora.html">AGORA features</a>
+        </div>
+      </article>
+
+      <article class="tool frogme">
+        <div class="tool-head">
+          <div class="logo badge"><img src="images/frogme.svg" alt="" /></div>
+          <div>
+            <h2>FROGME</h2>
+            <p class="kind">Team peer evaluation</p>
+            <p class="expand">Formative Rating Of Group-Member Effectiveness</p>
+          </div>
+        </div>
+        <p class="desc">Students rate their teammates on five teamwork dimensions and get feedback. Instructors can also build balanced teams from a class survey and give students practice at rating.</p>
+        <div class="actions">
+          <a class="open" href="https://tools.ece.pdx.edu/frogme/">Open FROGME <span aria-hidden="true">→</span></a>
+          <a class="features-link" href="https://tools.ece.pdx.edu/features/frogme.html">FROGME features</a>
+        </div>
+      </article>
+
+      <article class="tool spark">
+        <div class="tool-head">
+          <div class="logo tile"><span><img src="images/spark.svg" alt="" /></span></div>
+          <div>
+            <h2>SPARK</h2>
+            <p class="kind">Live in-class questions</p>
+            <p class="expand">Student Participation, Attendance, Response, Knowledge</p>
+          </div>
+        </div>
+        <p class="desc">Students join a live session on a laptop or phone and answer questions in real time, with 19 question types. Instructors see responses as they come in, and attendance is recorded from who responds.</p>
+        <div class="actions">
+          <a class="open" href="https://tools.ece.pdx.edu/spark/">Open SPARK <span aria-hidden="true">→</span></a>
+          <a class="features-link" href="https://tools.ece.pdx.edu/features/spark.html">SPARK features</a>
+        </div>
+      </article>
+      <article class="tool redline">
+        <div class="tool-head">
+          <div class="logo tile"><span><img src="images/redline.svg" alt="" /></span></div>
+          <div>
+            <h2>RedLine <span class="tag">New</span></h2>
+            <p class="kind">Design drawing review</p>
+            <p class="expand">Submit · Mark up · Revise</p>
+          </div>
+        </div>
+        <p class="desc">Student teams upload their engineering drawings as PDFs into a folder for each project. The TA and instructor mark them up with red, yellow, and blue pens, and teams reply to each numbered item before they submit the next revision.</p>
+        <div class="actions">
+          <a class="open" href="http://localhost:8000/">Open RedLine <span aria-hidden="true">→</span></a>
+          <a class="features-link" href="features/redline.html">RedLine features</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Portland State University · For PSU use only</span>
+      <span>Made with <a href="https://claude.ai/code" target="_blank" rel="noopener">Claude Code</a> · by <a href="https://www.linkedin.com/in/christofteuscher" target="_blank" rel="noopener">Christof Teuscher</a></span>
+      <span><a href="https://tools.ece.pdx.edu/account/feedback.php">Report a problem</a> · <a href="https://www.pdx.edu/electrical-computer-engineering/">pdx.edu/electrical-computer-engineering</a></span>
+    </div>
+  </footer>
+</body>
+</html>

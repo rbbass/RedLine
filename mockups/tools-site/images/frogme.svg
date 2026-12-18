@@ -1,0 +1,16 @@
+<svg width="128" height="128" viewBox="106 66 128 128" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="FROGME">
+  <rect x="112" y="72" width="116" height="116" rx="26" fill="#2E7D46"/>
+  <ellipse cx="170" cy="134" rx="44" ry="40" fill="#5BB873" stroke="#1E5631" stroke-width="2"/>
+  <circle cx="151" cy="100" r="16" fill="#5BB873" stroke="#1E5631" stroke-width="2"/>
+  <circle cx="189" cy="100" r="16" fill="#5BB873" stroke="#1E5631" stroke-width="2"/>
+  <circle cx="151" cy="100" r="9" fill="#FFFFFF"/>
+  <circle cx="189" cy="100" r="9" fill="#FFFFFF"/>
+  <circle cx="154" cy="98" r="4.5" fill="#1E2A22"/>
+  <circle cx="186" cy="98" r="4.5" fill="#1E2A22"/>
+  <path d="M146 150 Q170 172 194 150" fill="none" stroke="#1E2A22" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="170" cy="122" r="3.5" fill="#E8B53C"/>
+  <circle cx="148" cy="144" r="3.5" fill="#E8B53C"/>
+  <circle cx="192" cy="144" r="3.5" fill="#E8B53C"/>
+  <circle cx="150" cy="160" r="3.5" fill="#E8B53C"/>
+  <circle cx="190" cy="160" r="3.5" fill="#E8B53C"/>
+</svg>
